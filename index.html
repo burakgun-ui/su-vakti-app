@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Su Vakti">
+    <meta name="theme-color" content="#e0f2fe">
+    <title>Su Vakti 💙</title>
+    
+    <!-- Ana Ekran Uygulama İkonu (Otomatik SVG İkon) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%230284c7'/><path d='M90 35C90 35 50 82 50 112C50 134.091 67.9086 152 90 152C112.091 152 130 134.091 130 112C130 82 90 35 90 35Z' fill='white'/><circle cx='76' cy='105' r='7' fill='%2338bdf8' opacity='0.6'/></svg>">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+            color: #0f172a;
+            overflow: hidden;
+        }
+
+        .header {
+            text-align: center;
+            max-width: 340px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.4;
+            min-height: 42px;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Dairesel Dalgalı Su Tankı */
+        .tank-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18), inset 0 0 0 6px #ffffff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateZ(0);
+        }
+
+        .water {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            transition: height 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .wave {
+            position: absolute;
+            top: -18px;
+            left: 0;
+            width: 200%;
+            height: 24px;
+            background-repeat: repeat-x;
+            background-size: 50% 24px;
+        }
+
+        .wave-back {
+            top: -22px;
+            opacity: 0.45;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%2338bdf8'/%3E%3C/svg%3E");
+            animation: waveMove 6s linear infinite reverse;
+        }
+
+        .wave-front {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%2338bdf8'/%3E%3C/svg%3E");
+            animation: waveMove 3.5s linear infinite;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .tank-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            transition: color 0.4s ease;
+        }
+
+        .amount {
+            font-size: 42px;
+            font-weight: 800;
+            color: #0284c7;
+            line-height: 1.1;
+        }
+
+        .goal {
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .badge {
+            display: none;
+            margin-top: 8px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tank-wrapper.half-full .amount { color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+        .tank-wrapper.half-full .goal { color: rgba(255, 255, 255, 0.9); }
+
+        /* Alt Butonlar */
+        .controls {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .controls-label {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .drink-btn {
+            background: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 16px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .drink-btn:active {
+            transform: scale(0.94);
+        }
+
+        .drink-icon {
+            font-size: 26px;
+        }
+
+        .drink-ml {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .drink-name {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .bottom-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .action-pill {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease;
+        }
+
+        .action-pill:active {
+            transform: scale(0.95);
+        }
+
+        .btn-undo {
+            background: rgba(2, 132, 199, 0.1);
+            color: #0284c7;
+        }
+
+        .btn-goal {
+            background: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Günlük Su Takibin</h1>
+        <p id="message">Bugün kendine iyi bakmayı unutma 💙</p>
+    </div>
+
+    <div class="tank-wrapper" id="tank">
+        <div class="water" id="waterFill">
+            <div class="wave wave-back"></div>
+            <div class="wave wave-front"></div>
+        </div>
+        <div class="tank-text">
+            <div class="amount" id="amountText">0 ml</div>
+            <div class="goal" id="goalText">Hedef: 2000 ml</div>
+            <div class="badge" id="doneBadge">🎉 Günlük Hedef Tamam!</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="controls-label">Ne kadar su içtin?</div>
+        <div class="btn-grid">
+            <button class="drink-btn" onclick="addWater(200)">
+                <span class="drink-icon">🥛</span>
+                <span class="drink-ml">+200 ml</span>
+                <span class="drink-name">Bardak</span>
+            </button>
+            <button class="drink-btn" onclick="addWater(330)">
+                <span class="drink-icon">☕</span>
+                <span class="drink-ml">+330 ml</span>
+                <span class="drink-name">Kupa</span>
+            </button>
+            <button class="drink-btn" onclick="addWater(500)">
+                <span class="drink-icon">💧</span>
+                <span class="drink-ml">+500 ml</span>
+                <span class="drink-name">Şişe</span>
+            </button>
+        </div>
+
+        <div class="bottom-actions">
+            <button class="action-pill btn-goal" onclick="changeGoal()">🎯 Hedefi Değiştir</button>
+            <button class="action-pill btn-undo" onclick="undoWater()">↩️ Geri Al</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "Harikasın! Cildin ve enerjin sana teşekkür ediyor ✨",
+            "Bir bardak daha! Hedefe adım adım yaklaşıyorsun 💧",
+            "Su içen güzelliğine güzellik katar ❤️",
+            "Böyle devam et sevgilim, harika gidiyorsun! 🌟",
+            "Su hayattır, sen benim hayatımsın 💙",
+            "Güzelliğinin sırrı bu suda saklı 🌸"
+        ];
+
+        let dailyGoal = parseInt(localStorage.getItem('su_hedef')) || 2000;
+        let currentWater = 0;
+
+        function checkNewDay() {
+            const today = new Date().toISOString().split('T')[0];
+            const savedDate = localStorage.getItem('su_tarih');
+            if (savedDate !== today) {
+                currentWater = 0;
+                localStorage.setItem('su_tarih', today);
+                localStorage.setItem('su_miktar', '0');
+            } else {
+                currentWater = parseInt(localStorage.getItem('su_miktar')) || 0;
+            }
+        }
+
+        function updateUI() {
+            const percent = Math.min((currentWater / dailyGoal) * 100, 100);
+            document.getElementById('waterFill').style.height = percent + '%';
+            document.getElementById('amountText').innerText = currentWater + ' ml';
+            document.getElementById('goalText').innerText = 'Hedef: ' + dailyGoal + ' ml';
+
+            const tank = document.getElementById('tank');
+            if (percent >= 52) {
+                tank.classList.add('half-full');
+            } else {
+                tank.classList.remove('half-full');
+            }
+
+            const badge = document.getElementById('doneBadge');
+            badge.style.display = currentWater >= dailyGoal ? 'inline-block' : 'none';
+        }
+
+        function addWater(ml) {
+            if (navigator.vibrate) navigator.vibrate(25);
+            currentWater += ml;
+            localStorage.setItem('su_miktar', currentWater);
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('message').innerText = randomMsg;
+            updateUI();
+        }
+
+        function undoWater() {
+            if (currentWater > 0) {
+                currentWater = Math.max(0, currentWater - 200);
+                localStorage.setItem('su_miktar', currentWater);
+                updateUI();
+            }
+        }
+
+        function changeGoal() {
+            const input = prompt("Yeni günlük su hedefini ml cinsinden yaz (Örn: 2500):", dailyGoal);
+            if (input && !isNaN(input) && parseInt(input) >= 500) {
+                dailyGoal = parseInt(input);
+                localStorage.setItem('su_hedef', dailyGoal);
+                updateUI();
+            }
+        }
+
+        checkNewDay();
+        updateUI();
+    </script>
+</body>
+</html>
