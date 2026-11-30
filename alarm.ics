@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SuVakti//Alarm//TR
+BEGIN:VEVENT
+UID:suvakti-10@ozel.app
+DTSTART:20261130T100000
+DTEND:20261130T100100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 10:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-11@ozel.app
+DTSTART:20261130T110000
+DTEND:20261130T110100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 11:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-12@ozel.app
+DTSTART:20261130T120000
+DTEND:20261130T120100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 12:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-13@ozel.app
+DTSTART:20261130T130000
+DTEND:20261130T130100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 13:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-14@ozel.app
+DTSTART:20261130T140000
+DTEND:20261130T140100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 14:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-15@ozel.app
+DTSTART:20261130T150000
+DTEND:20261130T150100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 15:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-16@ozel.app
+DTSTART:20261130T160000
+DTEND:20261130T160100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 16:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-17@ozel.app
+DTSTART:20261130T170000
+DTEND:20261130T170100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 17:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-18@ozel.app
+DTSTART:20261130T180000
+DTEND:20261130T180100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 18:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-19@ozel.app
+DTSTART:20261130T190000
+DTEND:20261130T190100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 19:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-20@ozel.app
+DTSTART:20261130T200000
+DTEND:20261130T200100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 20:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-21@ozel.app
+DTSTART:20261130T210000
+DTEND:20261130T210100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 21:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suvakti-22@ozel.app
+DTSTART:20261130T220000
+DTEND:20261130T220100
+RRULE:FREQ=DAILY
+SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)
+URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200
+DESCRIPTION:Saat 22:00 su vakti! Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:AUDIO
+DESCRIPTION:Su Vakti!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
