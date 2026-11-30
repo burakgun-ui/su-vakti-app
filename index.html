@@ -10,8 +10,8 @@
     <title>Su Vakti 💙</title>
     
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=10">
-    <link rel="icon" type="image/png" href="icon.png?v=10">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=11">
+    <link rel="icon" type="image/png" href="icon.png?v=11">
 
     <style>
         * {
@@ -236,19 +236,21 @@
         .bottom-actions {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 16px;
+            flex-wrap: wrap;
         }
 
         .action-pill {
             border: none;
             border-radius: 14px;
-            padding: 10px 16px;
-            font-size: 13px;
+            padding: 10px 14px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
         }
 
+        .btn-test { background: #fef3c7; color: #b45309; }
         .btn-undo { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
         .btn-goal { background: #e0f2fe; color: #0369a1; }
 
@@ -324,15 +326,16 @@
             </div>
             <div class="panel-row">
                 <div class="panel-info">
-                    <h3>⏰ Saatlik Alarm (10:00 - 22:00)</h3>
-                    <span id="alarmStatus">Oto +200ml aktif • Sesli alarmı kur</span>
+                    <h3>⏰ Sesli Saatlik Alarm (10:00 - 22:00)</h3>
+                    <span id="alarmStatus">Zil + Sesli "Saat 11" duyurusu</span>
                 </div>
                 <a class="apple-btn blue" id="alarmBtn" href="alarm.ics" onclick="onAlarmLinkClick()">Alarmları Kur</a>
             </div>
         </div>
 
         <div class="bottom-actions">
-            <button class="action-pill btn-goal" onclick="changeGoal()">🎯 Hedefi Değiştir</button>
+            <button class="action-pill btn-test" onclick="testVoiceAlarm()">🔊 Sesi Test Et</button>
+            <button class="action-pill btn-goal" onclick="changeGoal()">🎯 Hedef</button>
             <button class="action-pill btn-undo" onclick="undoWater()">↩️ Geri Al</button>
         </div>
     </div>
@@ -345,7 +348,6 @@
     </div>
 
     <script>
-        // Service Worker Kaydı (iOS Ana Ekran Bildirimleri İçin Zorunlu)
         let swRegistration = null;
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').then((reg) => {
@@ -362,29 +364,75 @@
             "Hedefe adım adım yaklaşıyorsun, seninle gurur duyuyorum 🌸"
         ];
 
+        const hourNames = {
+            10: "Saat on",
+            11: "Saat on bir",
+            12: "Saat on iki",
+            13: "Saat on üç",
+            14: "Saat on dört",
+            15: "Saat on beş",
+            16: "Saat on altı",
+            17: "Saat on yedi",
+            18: "Saat on sekiz",
+            19: "Saat on dokuz",
+            20: "Saat yirmi",
+            21: "Saat yirmi bir",
+            22: "Saat yirmi iki"
+        };
+
         let dailyGoal = parseInt(localStorage.getItem('su_hedef')) || 2000;
         let currentWater = 0;
         let logs = [];
         let autoAlarmEnabled = true;
 
-        function playRealAlarmRing() {
+        // Yüksek Sesli (Seviye 11) Zil + Türkçe Sesli Saat Duyurusu
+        function playLoudVoiceAlarm(hourNumber) {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const notes = [587.33, 880, 587.33, 880, 1046.5];
+                const masterGain = ctx.createGain();
+                masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
+                masterGain.connect(ctx.destination);
+
+                // Gür ve net çift turlu zil melodisi
+                const notes = [880, 1174.66, 880, 1174.66, 1318.5, 1567.98];
                 notes.forEach((freq, idx) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
-                    osc.type = 'triangle';
-                    const start = ctx.currentTime + idx * 0.22;
+                    osc.type = 'sawtooth';
+                    const start = ctx.currentTime + idx * 0.18;
                     osc.frequency.setValueAtTime(freq, start);
-                    gain.gain.setValueAtTime(0.6, start);
-                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
+                    gain.gain.setValueAtTime(0.85, start);
+                    gain.gain.exponentialRampToValueAtTime(0.01, start + 0.16);
                     osc.connect(gain);
-                    gain.connect(ctx.destination);
+                    gain.connect(masterGain);
                     osc.start(start);
-                    osc.stop(start + 0.21);
+                    osc.stop(start + 0.17);
                 });
             } catch (e) {}
+
+            // Zil sesinin hemen ardından Türkçe sesli olarak saati söyler ("Saat on bir, su içme vakti!")
+            if ('speechSynthesis' in window) {
+                setTimeout(() => {
+                    try {
+                        window.speechSynthesis.cancel();
+                        const saatMetni = hourNames[hourNumber] || `Saat ${hourNumber}`;
+                        const utterance = new SpeechSynthesisUtterance(`${saatMetni}! Su içme vakti sevgilim!`);
+                        utterance.lang = 'tr-TR';
+                        utterance.volume = 1.0;
+                        utterance.rate = 0.95;
+                        utterance.pitch = 1.05;
+                        window.speechSynthesis.speak(utterance);
+                    } catch (e) {}
+                }, 1150);
+            }
+        }
+
+        function testVoiceAlarm() {
+            const nowHour = new Date().getHours();
+            const testHour = (nowHour >= 10 && nowHour <= 22) ? nowHour : 11;
+            playLoudVoiceAlarm(testHour);
+            if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+            showToast(`🔊 ${hourNames[testHour] || "Saat " + testHour}! Su içme vakti sevgilim!`);
         }
 
         function playDropSound() {
@@ -395,7 +443,7 @@
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(440, ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.16);
-                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.setValueAtTime(0.35, ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
@@ -448,7 +496,8 @@
         }
 
         function onAlarmLinkClick() {
-            playRealAlarmRing();
+            const nowHour = new Date().getHours();
+            playLoudVoiceAlarm((nowHour >= 10 && nowHour <= 22) ? nowHour : 11);
             document.getElementById('alarmBtn').classList.add('active');
             document.getElementById('alarmBtn').innerText = "Kuruldu ✓";
             document.getElementById('alarmStatus').innerText = "Açılan ekranda 'Tümünü Ekle'ye bas";
@@ -495,14 +544,14 @@
                 localStorage.setItem('su_miktar', currentWater);
                 localStorage.setItem('su_logs', JSON.stringify(logs));
 
-                playRealAlarmRing();
+                playLoudVoiceAlarm(targetHour);
                 if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
 
                 const toplamEklenen = missedHours * 200;
                 const msg = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
                 document.getElementById('message').innerText = msg;
-                showToast(`⏰ Saat başı alarmı! Otomatik +${toplamEklenen} ml eklendi 💙`);
-                sendSystemNotification(`⏰ Saat Başı (+${toplamEklenen} ml)`, msg);
+                showToast(`⏰ ${hourNames[targetHour] || "Saat " + targetHour}! Otomatik +${toplamEklenen} ml eklendi 💙`);
+                sendSystemNotification(`⏰ ${hourNames[targetHour] || "Saat " + targetHour} (+${toplamEklenen} ml)`, msg);
                 updateUI();
             }
         }
@@ -510,7 +559,8 @@
         function checkUrlTrigger() {
             const params = new URLSearchParams(window.location.search);
             if (params.get('oto') === '200') {
-                addWater(200, '⏰ Alarm Otomatik', true);
+                const h = new Date().getHours();
+                addWater(200, '⏰ Alarm Otomatik', true, h);
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
         }
@@ -532,8 +582,8 @@
             }
         }
 
-        function addWater(ml, type, isAlarm = false) {
-            if (isAlarm) playRealAlarmRing();
+        function addWater(ml, type, isAlarm = false, hourNum = 11) {
+            if (isAlarm) playLoudVoiceAlarm(hourNum);
             else playDropSound();
 
             if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
