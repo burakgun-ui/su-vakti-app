@@ -7,359 +7,245 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Su Vakti">
     <meta name="theme-color" content="#e0f2fe">
-    <title>Su Vakti 💙</title>
-    
+    <title>Su Vakti</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=13">
-    <link rel="icon" type="image/png" href="icon.png?v=13">
-
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=20">
+    <link rel="icon" type="image/png" href="icon.png?v=20">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: calc(env(safe-area-inset-top) + 26px) 18px calc(env(safe-area-inset-bottom) + 28px);
-            color: #0f172a;
-            overflow-x: hidden;
-        }
-
-        .toast {
-            position: fixed;
-            top: calc(env(safe-area-inset-top) + 14px);
-            left: 50%;
-            transform: translateX(-50%) translateY(-160px);
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(12px);
-            color: #ffffff;
-            padding: 14px 20px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.35);
-            z-index: 300;
-            width: 90%;
-            max-width: 360px;
-            text-align: center;
-            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: calc(env(safe-area-inset-top) + 24px) 18px 30px; color: #0f172a; }
+        .toast { position: fixed; top: calc(env(safe-area-inset-top) + 12px); left: 50%; transform: translateX(-50%) translateY(-160px); background: rgba(15, 23, 42, 0.95); color: #fff; padding: 14px 20px; border-radius: 20px; font-size: 14px; font-weight: 600; z-index: 300; width: 90%; max-width: 360px; text-align: center; transition: transform 0.4s ease; }
         .toast.show { transform: translateX(-50%) translateY(0); }
-
-        .header {
-            text-align: center;
-            max-width: 340px;
-            margin-bottom: 14px;
-        }
-
-        .header h1 {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #0369a1;
-            margin-bottom: 6px;
-        }
-
-        .header p {
-            font-size: 14px;
-            color: #475569;
-            line-height: 1.4;
-            min-height: 38px;
-        }
-
-        .tank-wrapper {
-            position: relative;
-            width: 230px;
-            height: 230px;
-            border-radius: 50%;
-            background-color: #ffffff;
-            background-image: url('foto.jpg?v=4');
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 0 0 6px #ffffff;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 6px 0 18px;
-            flex-shrink: 0;
-        }
-
-        .tank-overlay {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.22) 100%);
-            z-index: 2;
-        }
-
-        .water {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 0%;
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.68) 0%, rgba(2, 132, 199, 0.82) 100%);
-            transition: height 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 3;
-        }
-
-        .wave {
-            position: absolute;
-            top: -18px;
-            left: 0;
-            width: 200%;
-            height: 24px;
-            background-repeat: repeat-x;
-            background-size: 50% 24px;
-        }
-
-        .wave-back {
-            top: -22px;
-            opacity: 0.45;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%2338bdf8'/%3E%3C/svg%3E");
-            animation: waveMove 6s linear infinite reverse;
-        }
-
-        .wave-front {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 88.7'%3E%3Cpath d='M800 56.9c-155.5 0-204.9-50-405.5-49.9-200 0-250 49.9-394.5 49.9v31.8h800v-.2-31.6z' fill='%2338bdf8'/%3E%3C/svg%3E");
-            animation: waveMove 3.5s linear infinite;
-        }
-
-        @keyframes waveMove {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .tank-text { position: relative; z-index: 10; text-align: center; }
-        .amount {
-            font-size: 40px;
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-        }
-        .goal {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.95);
-            margin-top: 2px;
-            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
-        }
-        .badge {
-            display: none;
-            margin-top: 6px;
-            padding: 3px 10px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.3);
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
+        .header { text-align: center; max-width: 340px; margin-bottom: 14px; }
+        .header h1 { font-size: 26px; font-weight: 800; color: #0369a1; margin-bottom: 6px; }
+        .header p { font-size: 14px; color: #475569; min-height: 36px; }
+        .tank-wrapper { position: relative; width: 230px; height: 230px; border-radius: 50%; background: #fff url('foto.jpg') center/cover no-repeat; box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 0 0 6px #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 6px 0 18px; flex-shrink: 0; }
+        .tank-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.3); z-index: 2; }
+        .water { position: absolute; left: 0; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, rgba(56, 189, 248, 0.7) 0%, rgba(2, 132, 199, 0.85) 100%); transition: height 0.6s ease; z-index: 3; }
+        .tank-text { position: relative; z-index: 10; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+        .amount { font-size: 40px; font-weight: 800; }
+        .goal { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
         .controls { width: 100%; max-width: 380px; }
-
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .drink-btn {
-            background: #ffffff;
-            border: none;
-            border-radius: 18px;
-            padding: 14px 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-            cursor: pointer;
-        }
-
-        .drink-btn:active { transform: scale(0.94); }
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .drink-btn { background: #fff; border: none; border-radius: 18px; padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer; }
+        .drink-btn:active { transform: scale(0.95); }
         .drink-icon { font-size: 24px; }
         .drink-ml { font-size: 15px; font-weight: 700; color: #0f172a; }
         .drink-name { font-size: 11px; color: #64748b; }
-
-        .apple-panel {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 14px 16px;
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.1);
-            margin-bottom: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            border: 1px solid rgba(2, 132, 199, 0.12);
-        }
-
-        .panel-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .apple-panel { background: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.1); margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; }
+        .panel-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .panel-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; }
         .panel-info span { font-size: 11.5px; color: #64748b; display: block; margin-top: 2px; }
-
-        .apple-btn {
-            background: #0f172a;
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .apple-btn.blue { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+        .apple-btn { background: #0f172a; color: #fff; border: none; border-radius: 12px; padding: 10px 14px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+        .apple-btn.blue { background: #0284c7; }
         .apple-btn.active { background: #10b981; }
-
-        .bottom-actions {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .action-pill {
-            border: none;
-            border-radius: 14px;
-            padding: 10px 14px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
+        .bottom-actions { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+        .action-pill { border: none; border-radius: 14px; padding: 10px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
         .btn-test { background: #fef3c7; color: #b45309; }
         .btn-undo { background: rgba(2, 132, 199, 0.1); color: #0284c7; }
         .btn-goal { background: #e0f2fe; color: #0369a1; }
-
-        .history-box {
-            width: 100%;
-            max-width: 380px;
-            background: rgba(255, 255, 255, 0.75);
-            border-radius: 18px;
-            padding: 12px 16px;
-        }
-
+        .history-box { width: 100%; max-width: 380px; background: rgba(255, 255, 255, 0.8); border-radius: 18px; padding: 12px 16px; }
         .history-title { font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 8px; }
         .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 120px; overflow-y: auto; }
-        .history-item {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #334155;
-            background: #ffffff;
-            padding: 8px 12px;
-            border-radius: 10px;
-        }
+        .history-item { display: flex; justify-content: space-between; font-size: 13px; color: #334155; background: #fff; padding: 8px 12px; border-radius: 10px; }
     </style>
 </head>
 <body>
-
-    <div class="toast" id="toastBox">💧 Harikasın sevgilim!</div>
-
+    <div class="toast" id="toastBox">Harikasın sevgilim!</div>
     <div class="header">
         <h1>Günlük Su Takibin</h1>
-        <p id="message">Bugün kendine iyi bakmayı unutma 💙</p>
+        <p id="message">Bugün kendine iyi bakmayı unutma</p>
     </div>
-
-    <div class="tank-wrapper" id="tank">
+    <div class="tank-wrapper">
         <div class="tank-overlay"></div>
-        <div class="water" id="waterFill">
-            <div class="wave wave-back"></div>
-            <div class="wave wave-front"></div>
-        </div>
+        <div class="water" id="waterFill"></div>
         <div class="tank-text">
             <div class="amount" id="amountText">0 ml</div>
             <div class="goal" id="goalText">Hedef: 2000 ml</div>
-            <div class="badge" id="doneBadge">🎉 Hedef Tamamlandı!</div>
         </div>
     </div>
-
     <div class="controls">
         <div class="btn-grid">
-            <button class="drink-btn" onclick="addWater(100, 'Bardak')">
-                <span class="drink-icon">🥛</span>
-                <span class="drink-ml">+100 ml</span>
-                <span class="drink-name">Bardak</span>
-            </button>
-            <button class="drink-btn" onclick="addWater(100, 'Kupa')">
-                <span class="drink-icon">☕</span>
-                <span class="drink-ml">+100 ml</span>
-                <span class="drink-name">Kupa</span>
-            </button>
-            <button class="drink-btn" onclick="addWater(500, 'Pet Şişe')">
-                <span class="drink-icon">💧</span>
-                <span class="drink-ml">+500 ml</span>
-                <span class="drink-name">Pet Şişe</span>
-            </button>
+            <button class="drink-btn" onclick="addWater(100, 'Bardak')"><span class="drink-icon">🥛</span><span class="drink-ml">+100 ml</span><span class="drink-name">Bardak</span></button>
+            <button class="drink-btn" onclick="addWater(100, 'Kupa')"><span class="drink-icon">☕</span><span class="drink-ml">+100 ml</span><span class="drink-name">Kupa</span></button>
+            <button class="drink-btn" onclick="addWater(500, 'Pet Şişe')"><span class="drink-icon">💧</span><span class="drink-ml">+500 ml</span><span class="drink-name">Pet Şişe</span></button>
         </div>
-
         <div class="apple-panel">
             <div class="panel-row">
-                <div class="panel-info">
-                    <h3> Apple Bildirim İzni</h3>
-                    <span id="appleNotifStatus">Tek dokunuşla bildirimleri aç</span>
-                </div>
+                <div class="panel-info"><h3>Apple Bildirim İzni</h3><span id="appleNotifStatus">Sistem bildirimlerini aktif et</span></div>
                 <button class="apple-btn" id="appleNotifBtn" onclick="requestApplePermission()">İzin Ver</button>
             </div>
             <div class="panel-row">
-                <div class="panel-info">
-                    <h3>⏰ Saatlik Alarm (10:00 - 22:00)</h3>
-                    <span id="alarmStatus">Oto +100ml aktif • Apple Saat alarmı</span>
-                </div>
-                <a class="apple-btn blue" id="alarmBtn" href="https://www.icloud.com/shortcuts/8a7ed60353a446eb8259c532fa3d35c0" onclick="onAlarmLinkClick()">Alarmları Kur</a>
+                <div class="panel-info"><h3>Saatlik Alarm (10:00 - 22:00)</h3><span id="alarmStatus">Oto +100ml aktif • Apple Saat alarmı</span></div>
+                <a class="apple-btn blue" id="alarmBtn" href="https://www.icloud.com/shortcuts/8a7ed60353a446eb8259c532fa3d35c0">Alarmları Kur</a>
             </div>
         </div>
-
         <div class="bottom-actions">
-            <button class="action-pill btn-test" onclick="testVoiceAlarm()">🔊 Sesi Test Et</button>
-            <button class="action-pill btn-goal" onclick="changeGoal()">🎯 Hedef</button>
-            <button class="action-pill btn-undo" onclick="undoWater()">↩️ Geri Al</button>
+            <button class="action-pill btn-test" onclick="testVoiceAlarm()">Sesi Test Et</button>
+            <button class="action-pill btn-goal" onclick="changeGoal()">Hedef</button>
+            <button class="action-pill btn-undo" onclick="undoWater()">Geri Al</button>
         </div>
     </div>
-
     <div class="history-box">
         <div class="history-title">Bugün İçtiklerin</div>
-        <div class="history-list" id="historyList">
-            <div class="history-item" style="color:#94a3b8; justify-content:center;">Henüz kayıt yok 💧</div>
-        </div>
+        <div class="history-list" id="historyList"></div>
     </div>
-
     <script>
-        let swRegistration = null;
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').then((reg) => {
-                swRegistration = reg;
-            }).catch(() => {});
+        const sweetMessages = [
+            "Harikasın sevgilim! Cildin ve enerjin sana teşekkür ediyor",
+            "Aferin güzelime! Bir yudum daha sağlığına ve güzelliğine",
+            "Su içen sevgilim her zamankinden daha parlak görünüyor",
+            "İşte bu! Kendine böyle iyi bakman beni çok mutlu ediyor",
+            "Su hayattır, sen ise benim tüm hayatımsın"
+        ];
+        const hourNames = {10:"Saat on",11:"Saat on bir",12:"Saat on iki",13:"Saat on üç",14:"Saat on dört",15:"Saat on beş",16:"Saat on altı",17:"Saat on yedi",18:"Saat on sekiz",19:"Saat on dokuz",20:"Saat yirmi",21:"Saat yirmi bir",22:"Saat yirmi iki"};
+        let dailyGoal = parseInt(localStorage.getItem('su_hedef')) || 2000;
+        let currentWater = 0;
+        let logs = [];
+
+        function playLoudVoiceAlarm(hourNumber) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                [880, 1174, 880, 1174, 1318].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    const start = ctx.currentTime + idx * 0.2;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.8, start);
+                    gain.gain.exponentialRampToValueAtTime(0.01, start + 0.18);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(start); osc.stop(start + 0.19);
+                });
+            } catch (e) {}
+            if ('speechSynthesis' in window) {
+                setTimeout(() => {
+                    try {
+                        window.speechSynthesis.cancel();
+                        const u = new SpeechSynthesisUtterance((hourNames[hourNumber] || "Saat " + hourNumber) + "! Su içme vakti sevgilim!");
+                        u.lang = 'tr-TR'; u.volume = 1.0;
+                        window.speechSynthesis.speak(u);
+                    } catch (e) {}
+                }, 1100);
+            }
         }
 
-        const sweetMessages = [
-            "Harikasın sevgilim! Cildin ve enerjin sana teşekkür ediyor ✨",
-            "Aferin güzelime! Bir yudum daha sağlığına ve güzelliğine 💙",
-            "Su içen sevgilim her zamankinden daha parlak görünüyor 🌟",
-            "İşte bu! Kendine böyle iyi bakman beni çok mutlu ediyor ❤️",
-            "Su hayattır, sen ise benim tüm hayatımsın 💧💕",
-            "Hedefe adım adım yaklaşıyorsun, seninle gurur duyuyorum 🌸"
-        ];
+        function testVoiceAlarm() {
+            const h = new Date().getHours();
+            const testH = (h >= 10 && h <= 22) ? h : 11;
+            playLoudVoiceAlarm(testH);
+            showToast((hourNames[testH] || "Saat " + testH) + "! Su içme vakti sevgilim!");
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('toastBox');
+            t.innerText = text; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 4500);
+        }
+
+        function requestApplePermission() {
+            if (!("Notification" in window)) { showToast("Önce Safari'den Ana Ekrana Ekle yapın."); return; }
+            Notification.requestPermission().then(p => {
+                if (p === "granted") {
+                    document.getElementById('appleNotifBtn').classList.add('active');
+                    document.getElementById('appleNotifBtn').innerText = "İzin Verildi";
+                    document.getElementById('appleNotifStatus').innerText = "Apple bildirimleri aktif!";
+                    showToast("Bildirimler aktif edildi!");
+                } else {
+                    showToast("Ayarlar > Bildirimler > Su Vakti kısmından izni açın.");
+                }
+            });
+        }
+
+        function checkNewDay() {
+            const today = new Date().toISOString().split('T')[0];
+            if (localStorage.getItem('su_tarih') !== today) {
+                currentWater = 0; logs = [];
+                localStorage.setItem('su_tarih', today);
+                localStorage.setItem('su_miktar', '0');
+                localStorage.setItem('su_logs', '[]');
+                localStorage.setItem('son_alarm_saati', '9');
+            } else {
+                currentWater = parseInt(localStorage.getItem('su_miktar')) || 0;
+                try { logs = JSON.parse(localStorage.getItem('su_logs') || '[]'); } catch(e) { logs = []; }
+            }
+        }
+
+        function checkHourlyAutoWater() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            if (currentHour < 10) return;
+            const targetHour = Math.min(currentHour, 22);
+            const lastHour = parseInt(localStorage.getItem('son_alarm_saati') || '9');
+            if (targetHour > lastHour) {
+                const missed = targetHour - lastHour;
+                for (let h = lastHour + 1; h <= targetHour; h++) {
+                    if (h >= 10 && h <= 22) {
+                        currentWater += 100;
+                        logs.push({ ml: 100, type: 'Saatlik Alarm', time: String(h).padStart(2, '0') + ':00' });
+                    }
+                }
+                localStorage.setItem('son_alarm_saati', String(targetHour));
+                localStorage.setItem('su_miktar', currentWater);
+                localStorage.setItem('su_logs', JSON.stringify(logs));
+                playLoudVoiceAlarm(targetHour);
+                showToast("Saat başı! Otomatik +" + (missed * 100) + " ml eklendi.");
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            const percent = Math.min((currentWater / dailyGoal) * 100, 100);
+            document.getElementById('waterFill').style.height = percent + '%';
+            document.getElementById('amountText').innerText = currentWater + ' ml';
+            document.getElementById('goalText').innerText = 'Hedef: ' + dailyGoal + ' ml';
+            const listEl = document.getElementById('historyList');
+            listEl.innerHTML = logs.length === 0
+                ? '<div class="history-item" style="color:#94a3b8; justify-content:center;">Henüz kayıt yok</div>'
+                : logs.slice().reverse().map(i => `<div class="history-item"><span>${i.type} (+${i.ml} ml)</span><strong>${i.time}</strong></div>`).join('');
+        }
+
+        function addWater(ml, type) {
+            currentWater += ml;
+            const now = new Date();
+            const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            logs.push({ ml, type, time: timeStr });
+            localStorage.setItem('su_miktar', currentWater);
+            localStorage.setItem('su_logs', JSON.stringify(logs));
+            const msg = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+            document.getElementById('message').innerText = msg;
+            showToast(msg);
+            updateUI();
+        }
+
+        function undoWater() {
+            if (logs.length > 0) {
+                const last = logs.pop();
+                currentWater = Math.max(0, currentWater - last.ml);
+                localStorage.setItem('su_miktar', currentWater);
+                localStorage.setItem('su_logs', JSON.stringify(logs));
+                updateUI();
+            }
+        }
+
+        function changeGoal() {
+            const input = prompt("Yeni günlük su hedefi (ml):", dailyGoal);
+            if (input && !isNaN(input) && parseInt(input) >= 500) {
+                dailyGoal = parseInt(input);
+                localStorage.setItem('su_hedef', dailyGoal);
+                updateUI();
+            }
+        }
+
+        if ("Notification" in window && Notification.permission === "granted") {
+            document.getElementById('appleNotifBtn').classList.add('active');
+            document.getElementById('appleNotifBtn').innerText = "İzin Verildi";
+        }
+
+        checkNewDay();
+        checkHourlyAutoWater();
+        updateUI();
+        setInterval(checkHourlyAutoWater, 10000);
+    </script>
+</body>
+</html>
