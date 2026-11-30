@@ -10,8 +10,8 @@
     <title>Su Vakti 💙</title>
     
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=11">
-    <link rel="icon" type="image/png" href="icon.png?v=11">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=12">
+    <link rel="icon" type="image/png" href="icon.png?v=12">
 
     <style>
         * {
@@ -84,7 +84,7 @@
             height: 230px;
             border-radius: 50%;
             background-color: #ffffff;
-            background-image: url('foto.jpg?v=3');
+            background-image: url('foto.jpg?v=4');
             background-size: cover;
             background-position: center;
             box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 0 0 6px #ffffff;
@@ -326,10 +326,10 @@
             </div>
             <div class="panel-row">
                 <div class="panel-info">
-                    <h3>⏰ Sesli Saatlik Alarm (10:00 - 22:00)</h3>
-                    <span id="alarmStatus">Zil + Sesli "Saat 11" duyurusu</span>
+                    <h3>⏰ Saatlik Alarm (10:00 - 22:00)</h3>
+                    <span id="alarmStatus">Oto +200ml aktif • Apple Saat alarmı</span>
                 </div>
-                <a class="apple-btn blue" id="alarmBtn" href="alarm.ics" onclick="onAlarmLinkClick()">Alarmları Kur</a>
+                <a class="apple-btn blue" id="alarmBtn" href="https://www.icloud.com/shortcuts/8a7ed60353a446eb8259c532fa3d35c0" onclick="onAlarmLinkClick()">Alarmları Kur</a>
             </div>
         </div>
 
@@ -385,7 +385,6 @@
         let logs = [];
         let autoAlarmEnabled = true;
 
-        // Yüksek Sesli (Seviye 11) Zil + Türkçe Sesli Saat Duyurusu
         function playLoudVoiceAlarm(hourNumber) {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -393,7 +392,6 @@
                 masterGain.gain.setValueAtTime(1.0, ctx.currentTime);
                 masterGain.connect(ctx.destination);
 
-                // Gür ve net çift turlu zil melodisi
                 const notes = [880, 1174.66, 880, 1174.66, 1318.5, 1567.98];
                 notes.forEach((freq, idx) => {
                     const osc = ctx.createOscillator();
@@ -410,7 +408,6 @@
                 });
             } catch (e) {}
 
-            // Zil sesinin hemen ardından Türkçe sesli olarak saati söyler ("Saat on bir, su içme vakti!")
             if ('speechSynthesis' in window) {
                 setTimeout(() => {
                     try {
@@ -500,8 +497,7 @@
             playLoudVoiceAlarm((nowHour >= 10 && nowHour <= 22) ? nowHour : 11);
             document.getElementById('alarmBtn').classList.add('active');
             document.getElementById('alarmBtn').innerText = "Kuruldu ✓";
-            document.getElementById('alarmStatus').innerText = "Açılan ekranda 'Tümünü Ekle'ye bas";
-            showToast("⏰ Açılan ekrandan 'Tümünü Ekle'ye bas! 10:00 - 22:00 her saat çalacak.");
+            document.getElementById('alarmStatus').innerText = "Kestirmeyi Ekle & Çalıştır'a bas";
         }
 
         function checkNewDay() {
