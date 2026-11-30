@@ -9,9 +9,8 @@
     <meta name="theme-color" content="#e0f2fe">
     <title>Su Vakti 💙</title>
     
-    <!-- Yeni Özel Uygulama Logosu -->
-    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2">
-    <link rel="icon" type="image/png" href="icon.png?v=2">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=6">
+    <link rel="icon" type="image/png" href="icon.png?v=6">
 
     <style>
         * {
@@ -78,20 +77,32 @@
             min-height: 40px;
         }
 
+        /* Sabit Fotoğraflı Dairesel Su Tankı */
         .tank-wrapper {
             position: relative;
-            width: 225px;
-            height: 225px;
+            width: 235px;
+            height: 235px;
             border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18), inset 0 0 0 6px #ffffff;
+            background-color: #ffffff;
+            background-image: url('foto.jpg?v=1');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 0 0 6px #ffffff;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin: 8px 0 18px;
+            margin: 6px 0 18px;
             flex-shrink: 0;
+        }
+
+        /* Fotoğraf üzerinde yazıların net okunması için yumuşak kontrast katmanı */
+        .tank-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.22) 100%);
+            z-index: 2;
         }
 
         .water {
@@ -100,8 +111,9 @@
             bottom: 0;
             width: 100%;
             height: 0%;
-            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.68) 0%, rgba(2, 132, 199, 0.82) 100%);
             transition: height 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 3;
         }
 
         .wave {
@@ -132,21 +144,30 @@
         }
 
         .tank-text { position: relative; z-index: 10; text-align: center; }
-        .amount { font-size: 38px; font-weight: 800; color: #0284c7; }
-        .goal { font-size: 13px; font-weight: 600; color: #64748b; margin-top: 2px; }
+        .amount {
+            font-size: 40px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+        }
+        .goal {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            margin-top: 2px;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+        }
         .badge {
             display: none;
             margin-top: 6px;
             padding: 3px 10px;
             border-radius: 20px;
-            background: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.3);
             color: #ffffff;
             font-size: 11px;
             font-weight: 700;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
         }
-
-        .tank-wrapper.half-full .amount { color: #ffffff; }
-        .tank-wrapper.half-full .goal { color: rgba(255, 255, 255, 0.9); }
 
         .controls { width: 100%; max-width: 380px; }
 
@@ -175,30 +196,30 @@
         .drink-ml { font-size: 15px; font-weight: 700; color: #0f172a; }
         .drink-name { font-size: 11px; color: #64748b; }
 
-        /* Gerçek Alarm ve Bildirim Kartı */
-        .alarm-card {
+        .apple-panel {
             background: #ffffff;
             border-radius: 20px;
             padding: 14px 16px;
-            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.1);
             margin-bottom: 14px;
             display: flex;
             flex-direction: column;
             gap: 12px;
+            border: 1px solid rgba(2, 132, 199, 0.12);
         }
 
-        .alarm-row {
+        .panel-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
         }
 
-        .alarm-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; }
-        .alarm-info span { font-size: 11.5px; color: #64748b; display: block; margin-top: 2px; }
+        .panel-info h3 { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .panel-info span { font-size: 11.5px; color: #64748b; display: block; margin-top: 2px; }
 
-        .alarm-btn {
-            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+        .apple-btn {
+            background: #0f172a;
             color: #ffffff;
             border: none;
             border-radius: 12px;
@@ -209,7 +230,8 @@
             white-space: nowrap;
         }
 
-        .alarm-btn.active { background: #10b981; }
+        .apple-btn.blue { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+        .apple-btn.active { background: #10b981; }
 
         .bottom-actions {
             display: flex;
@@ -239,7 +261,7 @@
         }
 
         .history-title { font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 8px; }
-        .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 110px; overflow-y: auto; }
+        .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 120px; overflow-y: auto; }
         .history-item {
             display: flex;
             justify-content: space-between;
@@ -249,71 +271,11 @@
             padding: 8px 12px;
             border-radius: 10px;
         }
-
-        /* Alarm Kurulum Modalı */
-        .modal-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            z-index: 300;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-card {
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 22px;
-            max-width: 360px;
-            width: 100%;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-        }
-
-        .modal-card h2 { font-size: 18px; color: #0369a1; margin-bottom: 10px; }
-        .modal-card p { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 12px; }
-        .modal-steps {
-            background: #f0f9ff;
-            border-radius: 14px;
-            padding: 12px;
-            font-size: 12.5px;
-            color: #0f172a;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-        .modal-close {
-            width: 100%;
-            background: #0284c7;
-            color: #ffffff;
-            border: none;
-            border-radius: 14px;
-            padding: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
     </style>
 </head>
 <body>
 
     <div class="toast" id="toastBox">💧 Harikasın sevgilim!</div>
-
-    <!-- Gerçek Saat Başı Alarm Rehber Penceresi -->
-    <div class="modal-bg" id="alarmModal">
-        <div class="modal-card">
-            <h2>⏰ Saat Başı Gerçek Alarm Kurulumu</h2>
-            <p>Telefon kilitliyken bile her saat başı yüksek sesle alarm çalması ve bildirim düşmesi için iPhone'un <strong>Kestirmeler (Shortcuts)</strong> uygulamasından 1 kerelik otomasyon kurabilirsin:</p>
-            <div class="modal-steps">
-                1. iPhone'da <strong>Kestirmeler</strong> uygulamasını aç.<br>
-                2. Alttan <strong>Otomasyon > + (Yeni) > Günün Saati</strong>'ne bas.<br>
-                3. Saatleri seçip <strong>"Hemen Çalıştır"</strong>ı işaretle.<br>
-                4. İşlem olarak <strong>"Alarm Yarat"</strong> veya <strong>"Bildirim Göster"</strong> seç.
-            </div>
-            <button class="modal-close" onclick="closeAlarmModal()">Anladım, Sesi Test Et 🔔</button>
-        </div>
-    </div>
 
     <div class="header">
         <h1>Günlük Su Takibin</h1>
@@ -321,6 +283,7 @@
     </div>
 
     <div class="tank-wrapper" id="tank">
+        <div class="tank-overlay"></div>
         <div class="water" id="waterFill">
             <div class="wave wave-back"></div>
             <div class="wave wave-front"></div>
@@ -351,20 +314,20 @@
             </button>
         </div>
 
-        <div class="alarm-card">
-            <div class="alarm-row">
-                <div class="alarm-info">
-                    <h3>⏰ Saat Başı Gerçek Alarm</h3>
-                    <span id="alarmStatus">Her saat başı sesli alarm & zil</span>
+        <div class="apple-panel">
+            <div class="panel-row">
+                <div class="panel-info">
+                    <h3> Apple Bildirim İzni</h3>
+                    <span id="appleNotifStatus">iOS sistem bildirimlerini aktif et</span>
                 </div>
-                <button class="alarm-btn" id="alarmBtn" onclick="openAlarmSetup()">Alarmı Kur</button>
+                <button class="apple-btn" id="appleNotifBtn" onclick="requestApplePermission()">İzin Ver</button>
             </div>
-            <div class="alarm-row">
-                <div class="alarm-info">
-                    <h3>🔔 Saat Başı Bildirimler</h3>
-                    <span id="notifStatus">Kilit ekranına mesaj gelsin</span>
+            <div class="panel-row">
+                <div class="panel-info">
+                    <h3>⏰ Kapalıyken Çalan Saatlik Alarm</h3>
+                    <span id="alarmStatus">Her saat başı çalar & +200 ml ekler</span>
                 </div>
-                <button class="alarm-btn" id="notifBtn" onclick="enableNotifications()">İzin Ver</button>
+                <button class="apple-btn blue" id="alarmBtn" onclick="installAppleAlarms()">Alarmları Kur</button>
             </div>
         </div>
 
@@ -391,19 +354,11 @@
             "Hedefe adım adım yaklaşıyorsun, seninle gurur duyuyorum 🌸"
         ];
 
-        const hourlyPrompts = [
-            "Saat başı oldu güzelim! Hemen bir bardak su içme vakti 💧",
-            "Küçük bir mola ver ve bir bardak su iç sevgilim 💙",
-            "Su saatin geldi! İhmal etme olur mu? ✨",
-            "Canım sevgilim, saat başı su alarmın çalıyor! ⏰💧"
-        ];
-
         let dailyGoal = parseInt(localStorage.getItem('su_hedef')) || 2000;
         let currentWater = 0;
         let logs = [];
-        let lastAlertHour = -1;
+        let autoAlarmEnabled = localStorage.getItem('oto_alarm') === 'true';
 
-        // Gerçek Alarm Melodisi Üretici (Çift tonlu zil sesi)
         function playRealAlarmRing() {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -414,7 +369,7 @@
                     osc.type = 'triangle';
                     const start = ctx.currentTime + idx * 0.22;
                     osc.frequency.setValueAtTime(freq, start);
-                    gain.gain.setValueAtTime(0.45, start);
+                    gain.gain.setValueAtTime(0.5, start);
                     gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
@@ -445,49 +400,87 @@
             const toast = document.getElementById('toastBox');
             toast.innerText = text;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 4200);
+            setTimeout(() => toast.classList.remove('show'), 4500);
         }
 
         function sendSystemNotification(title, body) {
             if ("Notification" in window && Notification.permission === "granted") {
                 try {
-                    new Notification(title, { body: body, icon: "icon.png?v=2" });
+                    new Notification(title, { body: body, icon: "icon.png?v=6" });
                 } catch (e) {}
             }
         }
 
-        function enableNotifications() {
+        function requestApplePermission() {
+            playDropSound();
             if (!("Notification" in window)) {
-                showToast("💙 Uygulama içi bildirimler aktif!");
-                document.getElementById('notifBtn').classList.add('active');
-                document.getElementById('notifBtn').innerText = "Aktif ✓";
+                showToast(" Lütfen önce Safari'den 'Ana Ekrana Ekle' yapıp ana ekrandan aç.");
                 return;
             }
-            Notification.requestPermission().then(perm => {
-                if (perm === "granted") {
-                    document.getElementById('notifBtn').classList.add('active');
-                    document.getElementById('notifBtn').innerText = "Aktif ✓";
-                    document.getElementById('notifStatus').innerText = "Saat başı bildirimler açık!";
-                    showToast("🔔 Harika! Saat başı bildirimler aktif edildi.");
-                    sendSystemNotification("Su Vakti 💙", "Saat başı su bildirimlerin aktif edildi sevgilim ❤️");
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    document.getElementById('appleNotifBtn').classList.add('active');
+                    document.getElementById('appleNotifBtn').innerText = "İzin Verildi ✓";
+                    document.getElementById('appleNotifStatus').innerText = "Apple bildirimleri aktif!";
+                    showToast(" Apple bildirim izni onaylandı sevgilim!");
                 } else {
-                    showToast("iPhone Ayarlar > Bildirimler > Su Vakti kısmından izin ver.");
+                    showToast(" iPhone Ayarlar > Bildirimler > Su Vakti kısmından izni aç.");
                 }
             });
         }
 
-        function openAlarmSetup() {
+        function installAppleAlarms() {
             playRealAlarmRing();
-            document.getElementById('alarmModal').style.display = 'flex';
-            document.getElementById('alarmBtn').classList.add('active');
-            document.getElementById('alarmBtn').innerText = "Aktif ✓";
-            document.getElementById('alarmStatus').innerText = "Saat başı alarm melodisi aktif";
-        }
+            autoAlarmEnabled = true;
+            localStorage.setItem('oto_alarm', 'true');
+            localStorage.setItem('son_alarm_saati', String(new Date().getHours()));
 
-        function closeAlarmModal() {
-            document.getElementById('alarmModal').style.display = 'none';
-            playRealAlarmRing();
-            showToast("⏰ Alarm sesi test edildi! Her saat başı çalacak.");
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+
+            const icsLines = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//SuVakti//AppleAlarm//TR"
+            ];
+
+            for (let hour = 9; hour <= 23; hour++) {
+                const hh = String(hour).padStart(2, '0');
+                icsLines.push(
+                    "BEGIN:VEVENT",
+                    `UID:suvakti-saat-${hh}@ozel.app`,
+                    `DTSTART:${yyyy}${mm}${dd}T${hh}0000`,
+                    `DTEND:${yyyy}${mm}${dd}T${hh}0200`,
+                    "RRULE:FREQ=DAILY",
+                    "SUMMARY:💧 Su Vakti Sevgilim! (+200 ml)",
+                    "URL:https://burakgun-ui.github.io/su-vakti-app/?oto=200",
+                    "DESCRIPTION:Bir bardak su içme saatin geldi güzelim ❤️ Dokun ve +200 ml ekle: https://burakgun-ui.github.io/su-vakti-app/?oto=200",
+                    "BEGIN:VALARM",
+                    "TRIGGER:PT0M",
+                    "ACTION:AUDIO",
+                    "DESCRIPTION:Su Vakti Alarmı! 💧",
+                    "END:VALARM",
+                    "END:VEVENT"
+                );
+            }
+
+            icsLines.push("END:VCALENDAR");
+
+            const blob = new Blob([icsLines.join("\r\n")], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'apple_saatlik_su_alarmlari.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            document.getElementById('alarmBtn').classList.add('active');
+            document.getElementById('alarmBtn').innerText = "Kuruldu ✓";
+            document.getElementById('alarmStatus').innerText = "Açılan ekrandan 'Tümünü Ekle'ye bas";
+            showToast("⏰ Açılan Apple ekranından 'Tümünü Ekle'ye bas, kapalıyken bile çalacak!");
         }
 
         function checkNewDay() {
@@ -499,9 +492,54 @@
                 localStorage.setItem('su_tarih', today);
                 localStorage.setItem('su_miktar', '0');
                 localStorage.setItem('su_logs', JSON.stringify([]));
+                localStorage.removeItem('son_alarm_saati');
             } else {
                 currentWater = parseInt(localStorage.getItem('su_miktar')) || 0;
                 logs = JSON.parse(localStorage.getItem('su_logs') || "[]");
+            }
+        }
+
+        function checkHourlyAutoWater() {
+            if (!autoAlarmEnabled) return;
+            const now = new Date();
+            const currentHour = now.getHours();
+            if (currentHour < 9 || currentHour > 23) return;
+
+            const lastHourStr = localStorage.getItem('son_alarm_saati');
+            if (lastHourStr === null) {
+                localStorage.setItem('son_alarm_saati', String(currentHour));
+                return;
+            }
+
+            const lastHour = parseInt(lastHourStr);
+            if (currentHour > lastHour) {
+                const missedHours = currentHour - lastHour;
+                for (let h = lastHour + 1; h <= currentHour; h++) {
+                    const saatEtiketi = String(h).padStart(2, '0') + ':00';
+                    currentWater += 200;
+                    logs.push({ ml: 200, type: '⏰ Saatlik Alarm', time: saatEtiketi });
+                }
+                localStorage.setItem('son_alarm_saati', String(currentHour));
+                localStorage.setItem('su_miktar', currentWater);
+                localStorage.setItem('su_logs', JSON.stringify(logs));
+
+                playRealAlarmRing();
+                if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+
+                const toplamEklenen = missedHours * 200;
+                const msg = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+                document.getElementById('message').innerText = msg;
+                showToast(`⏰ Saat başı alarmı! Otomatik +${toplamEklenen} ml eklendi 💙`);
+                sendSystemNotification(`⏰ Saat Başı (+${toplamEklenen} ml)`, msg);
+                updateUI();
+            }
+        }
+
+        function checkUrlTrigger() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('oto') === '200') {
+                addWater(200, '⏰ Alarm Otomatik', true);
+                window.history.replaceState({}, document.title, window.location.pathname);
             }
         }
 
@@ -510,11 +548,6 @@
             document.getElementById('waterFill').style.height = percent + '%';
             document.getElementById('amountText').innerText = currentWater + ' ml';
             document.getElementById('goalText').innerText = 'Hedef: ' + dailyGoal + ' ml';
-
-            const tank = document.getElementById('tank');
-            if (percent >= 52) tank.classList.add('half-full');
-            else tank.classList.remove('half-full');
-
             document.getElementById('doneBadge').style.display = currentWater >= dailyGoal ? 'inline-block' : 'none';
 
             const listEl = document.getElementById('historyList');
@@ -527,8 +560,10 @@
             }
         }
 
-        function addWater(ml, type) {
-            playDropSound();
+        function addWater(ml, type, isAlarm = false) {
+            if (isAlarm) playRealAlarmRing();
+            else playDropSound();
+
             if (navigator.vibrate) navigator.vibrate([30, 50, 30]);
 
             currentWater += ml;
@@ -566,26 +601,27 @@
             }
         }
 
-        // Her saat başı (xx:00) alarm melodisi çalar ve bildirim gönderir
-        setInterval(() => {
-            const now = new Date();
-            if (now.getMinutes() === 0 && now.getHours() !== lastAlertHour && now.getHours() >= 8 && now.getHours() <= 23) {
-                lastAlertHour = now.getHours();
-                playRealAlarmRing();
-                if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
-                const promptMsg = hourlyPrompts[Math.floor(Math.random() * hourlyPrompts.length)];
-                showToast("⏰ " + promptMsg);
-                sendSystemNotification("⏰ Saat Başı Su Alarmı!", promptMsg);
-            }
-        }, 10000);
+        if (autoAlarmEnabled) {
+            document.getElementById('alarmBtn').classList.add('active');
+            document.getElementById('alarmBtn').innerText = "Kuruldu ✓";
+            document.getElementById('alarmStatus').innerText = "Her saat başı otomatik +200 ml aktif";
+        }
 
         if ("Notification" in window && Notification.permission === "granted") {
-            document.getElementById('notifBtn').classList.add('active');
-            document.getElementById('notifBtn').innerText = "Aktif ✓";
+            document.getElementById('appleNotifBtn').classList.add('active');
+            document.getElementById('appleNotifBtn').innerText = "İzin Verildi ✓";
+            document.getElementById('appleNotifStatus').innerText = "Apple bildirimleri aktif!";
         }
 
         checkNewDay();
+        checkUrlTrigger();
+        checkHourlyAutoWater();
         updateUI();
+
+        setInterval(checkHourlyAutoWater, 5000);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) checkHourlyAutoWater();
+        });
     </script>
 </body>
 </html>
