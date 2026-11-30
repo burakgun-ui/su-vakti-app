@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#e0f2fe">
     <title>Su Vakti 💙</title>
     
-    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=8">
-    <link rel="icon" type="image/png" href="icon.png?v=8">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Su%20Vakti%22%2C%22short_name%22%3A%22Su%20Vakti%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23e0f2fe%22%2C%22theme_color%22%3A%22%23e0f2fe%22%7D">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=10">
+    <link rel="icon" type="image/png" href="icon.png?v=10">
 
     <style>
         * {
@@ -84,7 +84,7 @@
             height: 230px;
             border-radius: 50%;
             background-color: #ffffff;
-            background-image: url('foto.jpg?v=2');
+            background-image: url('foto.jpg?v=3');
             background-size: cover;
             background-position: center;
             box-shadow: 0 20px 45px rgba(2, 132, 199, 0.22), inset 0 0 0 6px #ffffff;
@@ -318,14 +318,14 @@
             <div class="panel-row">
                 <div class="panel-info">
                     <h3> Apple Bildirim İzni</h3>
-                    <span id="appleNotifStatus">iOS sistem bildirimlerini aktif et</span>
+                    <span id="appleNotifStatus">Tek dokunuşla bildirimleri aç</span>
                 </div>
                 <button class="apple-btn" id="appleNotifBtn" onclick="requestApplePermission()">İzin Ver</button>
             </div>
             <div class="panel-row">
                 <div class="panel-info">
-                    <h3>⏰ Kapalıyken Çalan Alarm (10-22)</h3>
-                    <span id="alarmStatus">Oto +200ml aktif • Apple alarmını ekle</span>
+                    <h3>⏰ Saatlik Alarm (10:00 - 22:00)</h3>
+                    <span id="alarmStatus">Oto +200ml aktif • Sesli alarmı kur</span>
                 </div>
                 <a class="apple-btn blue" id="alarmBtn" href="alarm.ics" onclick="onAlarmLinkClick()">Alarmları Kur</a>
             </div>
@@ -345,6 +345,14 @@
     </div>
 
     <script>
+        // Service Worker Kaydı (iOS Ana Ekran Bildirimleri İçin Zorunlu)
+        let swRegistration = null;
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then((reg) => {
+                swRegistration = reg;
+            }).catch(() => {});
+        }
+
         const sweetMessages = [
             "Harikasın sevgilim! Cildin ve enerjin sana teşekkür ediyor ✨",
             "Aferin güzelime! Bir yudum daha sağlığına ve güzelliğine 💙",
@@ -358,7 +366,6 @@
         let currentWater = 0;
         let logs = [];
         let autoAlarmEnabled = true;
-        localStorage.setItem('oto_alarm', 'true');
 
         function playRealAlarmRing() {
             try {
@@ -370,7 +377,7 @@
                     osc.type = 'triangle';
                     const start = ctx.currentTime + idx * 0.22;
                     osc.frequency.setValueAtTime(freq, start);
-                    gain.gain.setValueAtTime(0.55, start);
+                    gain.gain.setValueAtTime(0.6, start);
                     gain.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
@@ -406,49 +413,46 @@
 
         function sendSystemNotification(title, body) {
             if ("Notification" in window && Notification.permission === "granted") {
-                try {
-                    new Notification(title, { body: body, icon: "icon.png?v=8" });
-                } catch (e) {}
+                if (swRegistration && swRegistration.showNotification) {
+                    swRegistration.showNotification(title, {
+                        body: body,
+                        icon: "icon.png",
+                        badge: "icon.png"
+                    });
+                } else {
+                    try {
+                        new Notification(title, { body: body, icon: "icon.png" });
+                    } catch (e) {}
+                }
             }
         }
 
         function requestApplePermission() {
             playDropSound();
             if (!("Notification" in window)) {
-                document.getElementById('appleNotifStatus').innerText = "Ayarlar > Bildirimler'den açın";
-                showToast(" iPhone Ayarlar > Bildirimler > Su Vakti kısmından bildirimleri aç!");
+                showToast(" Lütfen linki Safari'den 'Ana Ekrana Ekle' yapıp ana ekrandan aç!");
                 return;
             }
 
-            try {
-                const handleResult = (permission) => {
-                    if (permission === "granted") {
-                        document.getElementById('appleNotifBtn').classList.add('active');
-                        document.getElementById('appleNotifBtn').innerText = "İzin Verildi ✓";
-                        document.getElementById('appleNotifStatus').innerText = "Apple bildirimleri aktif!";
-                        showToast(" Apple bildirimleri aktif edildi sevgilim!");
-                        sendSystemNotification("Su Vakti 💙", "Bildirimler aktif! Her saat başı yanındayım ❤️");
-                    } else {
-                        document.getElementById('appleNotifStatus').innerText = "Ayarlar > Bildirimler'den izin verin";
-                        showToast(" iPhone Ayarlar > Bildirimler > Su Vakti > İzin Ver'i aç.");
-                    }
-                };
-
-                const req = Notification.requestPermission(handleResult);
-                if (req && typeof req.then === "function") {
-                    req.then(handleResult);
+            Notification.requestPermission().then((permission) => {
+                if (permission === "granted") {
+                    document.getElementById('appleNotifBtn').classList.add('active');
+                    document.getElementById('appleNotifBtn').innerText = "İzin Verildi ✓";
+                    document.getElementById('appleNotifStatus').innerText = "Apple bildirimleri aktif!";
+                    showToast(" Bildirimler aktif edildi sevgilim!");
+                    sendSystemNotification("Su Vakti 💙", "Bildirimler aktif! Her saat başı yanındayım ❤️");
+                } else {
+                    showToast(" iPhone Ayarlar > Bildirimler > Su Vakti > İzin Ver'i aç.");
                 }
-            } catch (e) {
-                showToast(" iPhone Ayarlar > Bildirimler > Su Vakti kısmından izni aç.");
-            }
+            });
         }
 
         function onAlarmLinkClick() {
             playRealAlarmRing();
             document.getElementById('alarmBtn').classList.add('active');
-            document.getElementById('alarmBtn').innerText = "Açıldı ✓";
-            document.getElementById('alarmStatus').innerText = "Sağ üstten 'Tümünü Ekle'ye dokun";
-            showToast("⏰ Açılan ekrandan 'Tümünü Ekle'ye bas! 10:00-22:00 kapalıyken bile çalacak.");
+            document.getElementById('alarmBtn').innerText = "Kuruldu ✓";
+            document.getElementById('alarmStatus').innerText = "Açılan ekranda 'Tümünü Ekle'ye bas";
+            showToast("⏰ Açılan ekrandan 'Tümünü Ekle'ye bas! 10:00 - 22:00 her saat çalacak.");
         }
 
         function checkNewDay() {
@@ -467,7 +471,6 @@
             }
         }
 
-        // Sabah 10:00 - Akşam 22:00 arası geçen her saat başı için otomatik +200 ml ekler
         function checkHourlyAutoWater() {
             if (!autoAlarmEnabled) return;
             const now = new Date();
@@ -476,11 +479,7 @@
 
             const targetHour = Math.min(currentHour, 22);
             let lastHourStr = localStorage.getItem('son_alarm_saati');
-
-            // Bugün ilk kez açılıyorsa saat 09:00'dan itibaren (10:00 dahil) kaçırılan saatleri yakala
-            if (lastHourStr === null) {
-                lastHourStr = '9';
-            }
+            if (lastHourStr === null) lastHourStr = '9';
 
             const lastHour = parseInt(lastHourStr);
             if (targetHour > lastHour) {
