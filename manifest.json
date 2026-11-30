@@ -1,0 +1,16 @@
+{
+  "name": "Su Vakti",
+  "short_name": "Su Vakti",
+  "start_url": "/su-vakti-app/",
+  "scope": "/su-vakti-app/",
+  "display": "standalone",
+  "background_color": "#e0f2fe",
+  "theme_color": "#e0f2fe",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
